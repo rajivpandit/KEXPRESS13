@@ -1,0 +1,343 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kilometrix - Driving Diary</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ff0000" />
+  <link rel="icon" href="https://img.icons8.com/emoji/48/racing-car.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0d0d0d;
+      color: #f1f1f1;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: auto;
+      background: linear-gradient(145deg, #1a1a1a, #101010);
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 0 30px rgba(255, 0, 0, 0.15);
+      animation: fadeInContainer 1s ease-out;
+    }
+
+    header h1 {
+      text-align: center;
+      color: #ff0000;
+      font-size: 3em;
+      letter-spacing: 1px;
+      animation: slideDown 1s ease;
+    }
+
+    .tagline {
+      text-align: center;
+      font-style: italic;
+      color: #ccc;
+      margin-bottom: 30px;
+      animation: fadeIn 1.4s ease;
+    }
+
+    section { margin-bottom: 30px; animation: fadeInSection 1s ease-in-out; }
+
+    section h2 {
+      color: #ffa500;
+      border-bottom: 2px solid #ff0000;
+      padding-bottom: 6px;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: none;
+      outline: none;
+      background: #2c2c2c;
+      color: #fff;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      transition: 0.3s;
+      box-shadow: inset 0 0 5px rgba(255, 0, 0, 0.3);
+    }
+
+    input:focus, textarea:focus {
+      background: #1f1f1f;
+      box-shadow: 0 0 10px rgba(255, 0, 0, 0.6);
+    }
+
+    button {
+      padding: 12px;
+      width: 100%;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #ff0000, #990000);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+    }
+
+    button:hover {
+      transform: scale(1.04);
+      background: #cc0000;
+      box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+    }
+
+    button:active {
+      transform: scale(0.98);
+      background: #aa0000;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      background: #1b1b1b;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 0 12px rgba(0, 255, 255, 0.15);
+      animation: popIn 1.3s ease-out;
+    }
+
+    .stats div span {
+      display: block;
+      font-size: 1.8rem;
+      color: #00ffcc;
+      margin-top: 5px;
+      transition: 0.3s;
+    }
+
+    ul { list-style: none; padding: 0; }
+
+    li {
+      background: #2d2d2d;
+      border-left: 5px solid #ff0000;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      transition: transform 0.2s;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    li:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+    }
+
+    #cover-preview img,
+    #first-car-preview img,
+    #first-car-preview video {
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    #clear-history {
+      background: #444;
+      color: #fff;
+      margin-top: 15px;
+      font-weight: normal;
+      transition: all 0.3s ease;
+    }
+
+    #clear-history:hover {
+      background-color: #ff4444;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 50, 50, 0.5);
+    }
+
+    @keyframes fadeInContainer {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeInSection {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🏎️ Kilometrix</h1>
+      <p class="tagline">Track every drive. Remember every kilometer.</p>
+    </header>
+
+    <section id="dashboard">
+      <h2>📊 Stats</h2>
+      <div class="stats">
+        <div>Total Trips<br><span id="total-trips">0</span></div>
+        <div>Total Distance<br><span id="total-distance">0</span> km</div>
+      </div>
+    </section>
+
+    <section id="cover-photo">
+      <h2>🖼️ Cover Photo</h2>
+      <input type="file" id="cover-upload" accept="image/*" />
+      <div id="cover-preview"></div>
+    </section>
+
+    <section id="trip-form-section">
+      <h2>➕ Add a New Trip</h2>
+      <form id="trip-form">
+        <input type="date" id="date" required>
+        <input type="text" id="start" placeholder="📍 Start Location" required>
+        <input type="text" id="end" placeholder="🛣️ End Location" required>
+        <input type="number" id="distance" placeholder="📏 Distance (km)" required>
+        <input type="text" id="vehicle" placeholder="🚘 Vehicle Used" required>
+        <textarea id="notes" placeholder="📝 Notes (optional)"></textarea>
+        <button type="submit">Log Trip</button>
+      </form>
+    </section>
+
+    <section id="first-car">
+      <h2>🚗 My First Driven Car</h2>
+      <input type="text" id="first-car-name" placeholder="Car Name / Model">
+      <input type="file" id="first-car-photo" accept="image/*,video/*">
+      <div id="first-car-preview"></div>
+    </section>
+
+    <section id="history">
+      <h2>📚 Trip History</h2>
+      <ul id="trip-list"></ul>
+      <button id="clear-history">🗑️ Clear History</button>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById("trip-form");
+    const tripList = document.getElementById("trip-list");
+    const totalTripsEl = document.getElementById("total-trips");
+    const totalDistanceEl = document.getElementById("total-distance");
+    let trips = JSON.parse(localStorage.getItem("trips")) || [];
+
+    function updateDashboard() {
+      totalTripsEl.textContent = trips.length;
+      const totalDistance = trips.reduce((sum, trip) => sum + trip.distance, 0);
+      totalDistanceEl.textContent = totalDistance.toFixed(2);
+    }
+
+    function renderTrips() {
+      tripList.innerHTML = "";
+      trips.forEach(trip => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <strong>${trip.date}</strong> - ${trip.start} to ${trip.end}<br>
+          🚘 ${trip.vehicle} | 📏 ${trip.distance} km<br>
+          📝 ${trip.notes || "No notes"}
+        `;
+        tripList.appendChild(li);
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const newTrip = {
+        date: document.getElementById("date").value,
+        start: document.getElementById("start").value,
+        end: document.getElementById("end").value,
+        distance: parseFloat(document.getElementById("distance").value),
+        vehicle: document.getElementById("vehicle").value,
+        notes: document.getElementById("notes").value
+      };
+      trips.push(newTrip);
+      localStorage.setItem("trips", JSON.stringify(trips));
+      form.reset();
+      renderTrips();
+      updateDashboard();
+    });
+
+    document.getElementById("cover-upload").addEventListener("change", function (e) {
+      const preview = document.getElementById("cover-preview");
+      preview.innerHTML = "";
+      const file = e.target.files[0];
+      if (file && file.type.startsWith("image/")) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        preview.appendChild(img);
+      }
+    });
+
+    document.getElementById("first-car-photo").addEventListener("change", function (e) {
+      const preview = document.getElementById("first-car-preview");
+      preview.innerHTML = "";
+      const file = e.target.files[0];
+      const name = document.getElementById("first-car-name").value || "My First Car";
+      if (file) {
+        const label = document.createElement("p");
+        label.textContent = `🚘 ${name}`;
+        preview.appendChild(label);
+        if (file.type.startsWith("image/")) {
+          const img = document.createElement("img");
+          img.src = URL.createObjectURL(file);
+          preview.appendChild(img);
+        } else if (file.type.startsWith("video/")) {
+          const video = document.createElement("video");
+          video.src = URL.createObjectURL(file);
+          video.controls = true;
+          preview.appendChild(video);
+        }
+      }
+    });
+
+    document.getElementById("clear-history").addEventListener("click", function () {
+      if (confirm("Are you sure you want to delete all trip history?")) {
+        trips = [];
+        localStorage.removeItem("trips");
+        renderTrips();
+        updateDashboard();
+      }
+    });
+
+    renderTrips();
+    updateDashboard();
+
+    // Register PWA service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(() => console.log('✅ Service Worker Registered'))
+        .catch(err => console.log('Service Worker Error', err));
+    }
+  </script>
+</body>
+</html>
